@@ -1,0 +1,12 @@
+# seleccionar una imagen 
+FROM python:3.11-slim
+
+WORKDIR /app
+# copia el archivo del contenedor (archivo y luego ruta del contenedor)
+COPY servidor.py .
+
+# indicar purto donde trabajar la aplicacion
+EXPOSE 9000
+
+#ejecutra la aplicacion
+CMD ["python", "servidor.py"]

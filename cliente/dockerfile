@@ -1,0 +1,9 @@
+# seleccionar una imagen 
+FROM python:3.11-slim
+
+WORKDIR /app
+# copia el archivo del contenedor (archivo y luego ruta del contenedor)
+COPY cliente.py .
+
+# Ejecuta en modo interactivo sin búfer de salida
+CMD ["python", "-u", "cliente.py"]

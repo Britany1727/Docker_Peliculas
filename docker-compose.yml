@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  servidor:
+    build: ./servidor
+    container_name: servidor
+    ports:
+      - "8000:8000"
+    networks:
+      - rpc_network
+
+  cliente:
+    build: ./cliente
+    container_name: cliente
+    depends_on:
+      - servidor
+    networks:
+      - rpc_network
+    stdin_open: true  
+    tty: true         
+
+networks:
+  rpc_network:
+    driver: bridge
+
+
